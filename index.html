@@ -216,9 +216,9 @@ function mini(l, room) { return `<svg viewBox="-12 -12 ${room.w + 24} ${room.h +
 const chosen = () => sel && sel.kind === 'p' ? S.pieces.find(p => p.id === sel.id) : null;
 function draw() {
   const r = S.room, v = $('plan'); v.setAttribute('viewBox', `-34 -34 ${r.w + 68} ${r.h + 68}`);
-  let s = shell(r, true);
-  for (const p of S.pieces) { const b = E.box(p); s += `<g class="p${p.lock || p.type === 'block' ? ' lock' : ''}" data-id="${p.id}">${look(p)}</g>`; if (Math.min(b.x1 - b.x0, 400) > 44) s += `<text class="t" x="${N(p.x)}" y="${N(p.y + 5)}">${esc(nm(p))}${p.lock ? ' 📌' : ''}</text>`; }
-  const c = chosen();
+  let s = shell(r, true), names = ''; // the names go on top, so no piece hides them
+  for (const p of S.pieces) { const b = E.box(p); s += `<g class="p${p.lock || p.type === 'block' ? ' lock' : ''}" data-id="${p.id}">${look(p)}</g>`; const t = nm(p) + (p.lock ? ' 📌' : ''), z = Math.min(13, (b.x1 - b.x0 + 14) / t.length / .58); if (b.x1 - b.x0 > 44 && z > 6) names += `<text class="t" style="font-size:${N(z)}px" x="${N(p.x)}" y="${N(p.y + z * .38)}">${esc(t)}</text>`; }
+  s += names; const c = chosen();
   if (c) {
     const b = E.box(c), m = (b.x0 + b.x1) / 2, n = (b.y0 + b.y1) / 2; s += `<rect class="selbox" x="${b.x0}" y="${b.y0}" width="${b.x1 - b.x0}" height="${b.y1 - b.y0}" rx="5"/>`;
     const dl = (x1, y1, x2, y2, v) => { if (v > 12) s += `<path class="dim" d="M${x1} ${y1}L${x2} ${y2}"/><text class="dimt" x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 + 4}">${show(v)}</text>`; };

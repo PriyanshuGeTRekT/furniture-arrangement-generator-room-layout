@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 - Changing the room or the furniture during a search could show ideas made for the old sizes. It now searches again.
+- The name of a small piece could be hidden under the piece next to it.
 
 ## [1.0.0] - 2026-12-24
 
