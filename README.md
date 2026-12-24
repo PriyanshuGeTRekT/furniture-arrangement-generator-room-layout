@@ -6,7 +6,7 @@
 
 **Free furniture arrangement generator: type in your room, get layouts that really fit**
 
-Give it the room size, doors, windows and furniture. It tries hundreds of arrangements and shows you the best six.
+Give it the room size, doors, windows and furniture. It tries lots of arrangements and shows you the best six.
 
 **[Open SofaShuffle](https://priyanshugetrekt.github.io/furniture-arrangement-generator-room-layout/)** · [How to use it](#quick-start) · [FAQ](#faq) · [Report a bug](https://github.com/PriyanshuGeTRekT/furniture-arrangement-generator-room-layout/issues/new?template=bug_report.yml)
 

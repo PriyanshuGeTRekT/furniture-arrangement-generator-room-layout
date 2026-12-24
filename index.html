@@ -39,6 +39,7 @@ input[type=number]{width:82px}
 .x:hover{background:var(--warn2);color:var(--warn)}
 .big{width:100%;background:var(--go);color:var(--card);border:0;border-radius:13px;font-weight:700;font-size:1.12rem;padding:15px;min-height:54px}
 .big:disabled{opacity:.65;cursor:progress}
+.go{position:sticky;bottom:0;padding:10px 0;background:var(--bg);z-index:2}
 .bar{height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:9px;visibility:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--go)}
 .plan{position:relative}
@@ -56,11 +57,11 @@ ul.say{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.93rem}
 ul.say li{padding-left:22px;position:relative}
 ul.say li:before{position:absolute;left:0;content:"✓";color:var(--go);font-weight:800}
 ul.say li.b:before{content:"!";color:var(--warn);left:5px}
-.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:14px}
-.idea{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px;text-align:left;display:grid;gap:7px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin-top:12px}.ideas:empty{display:none}
+.idea{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px;text-align:left;display:grid;gap:4px;align-content:start}
 .idea:hover{border-color:var(--go)}.idea[aria-pressed=true]{border-color:var(--go);background:var(--go2)}
-.idea svg{width:100%;height:150px}
-.idea b{font-size:.95rem}.idea span{font-size:.82rem;color:var(--dim)}
+.idea svg{width:100%;height:112px}
+.idea b{font-size:.92rem}.idea span{font-size:.78rem;line-height:1.3;color:var(--dim)}
 .note{color:var(--dim);font-size:.87rem;margin:8px 0 0}
 table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
 details summary{cursor:pointer;font-weight:600}
@@ -73,10 +74,12 @@ footer{max-width:1240px;margin:0 auto;padding:0 18px 40px;color:var(--dim);font-
 .t{font:600 13px system-ui,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--floor);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
 .selbox{fill:none;stroke:var(--pick);stroke-width:4;pointer-events:none}.dim{stroke:var(--pick);stroke-width:2;stroke-dasharray:6 5}.dimt{font:700 13px system-ui;fill:var(--pick);paint-order:stroke;stroke:var(--floor);stroke-width:4px;text-anchor:middle}
 .grab{fill:transparent;cursor:move}.size{font:600 14px system-ui;fill:var(--dim);text-anchor:middle}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:92vw}#toast.on{opacity:1}
-@media (max-width:860px){main{grid-template-columns:1fr;padding:8px 12px 50px}#plan{max-height:58vh}.view{order:-1;min-width:0}header{padding:16px 14px 4px;flex-wrap:nowrap}.ideas{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}.idea{flex:0 0 172px;scroll-snap-align:start}.idea svg{height:130px}.go{position:sticky;bottom:0;padding:10px 0;background:var(--bg);z-index:2}#toast{bottom:92px}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:92vw;z-index:5}#toast.on{opacity:1}
+@media (min-width:861px){.view{position:sticky;top:8px}.view:has(details[open]){position:static}}
+@media (min-width:1100px){.main{display:grid;grid-template-columns:1fr 250px;column-gap:16px}.main .tools,.main .ideas{grid-column:1/-1}.main .verdict{grid-area:2/2;grid-template-columns:1fr;align-content:start;margin:0}.main .score{justify-self:start}.main #plan{max-height:max(330px,calc(100vh - 395px))}}
+@media (max-width:860px){main{grid-template-columns:1fr;padding:8px 12px 50px}#plan{max-height:46vh}.view{order:-1;min-width:0}header{padding:16px 14px 4px;flex-wrap:nowrap}.ideas{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}.idea{flex:0 0 172px;scroll-snap-align:start}.idea svg{height:130px}#toast{bottom:92px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{.side,.tools,.ideas,.note,footer,header p,#toast,.bar{display:none!important}main{display:block}body,section,.card{background:#fff;border:0;color:#000}details:not([open])>*{display:block}}
+@media print{.view{position:static}.side,.tools,.ideas,.note,footer,header p,#toast,.bar{display:none!important}main{display:block}body,section,.card{background:#fff;border:0;color:#000}details:not([open])>*{display:block}}
 </style>
 </head>
 <body>
@@ -109,16 +112,16 @@ footer{max-width:1240px;margin:0 auto;padding:0 18px 40px;color:var(--dim);font-
     <div class="go"><button class="big" id="go">Find layouts</button><div class="bar" id="bar"><i></i></div></div>
   </div>
   <div class="view">
-    <section>
+    <section class="main">
       <div class="tools">
         <button class="btn" id="rot" disabled title="R">Turn</button><button class="btn" id="lock" disabled title="L">Keep here</button><button class="btn" id="del" disabled title="Delete">Remove</button>
         <span id="edit"></span><span class="sp"></span>
         <button class="btn" id="undo" disabled>Undo</button><button class="btn" id="png">Save picture</button><button class="btn" id="print">Print</button><button class="btn" id="share">Copy link</button>
       </div>
       <div class="plan"><svg id="plan" role="img" aria-label="Room plan"></svg></div>
+      <div class="ideas" id="ideas"></div>
       <div class="verdict"><div class="score" id="score"></div><ul class="say" id="say" aria-live="polite"></ul></div>
     </section>
-    <div class="ideas" id="ideas"></div>
     <section style="margin-top:14px"><details id="where"><summary>Where everything goes (distances from the walls)</summary><div id="table" style="margin-top:10px;overflow-x:auto"></div></details></section>
   </div>
 </main>
@@ -248,13 +251,15 @@ function cards() { $('ideas').innerHTML = ideas.map((l, i) => `<button class="id
 
 // ---- the search runs in workers so the page never freezes
 let busy = false, urlW;
-function find() {
+const task = () => JSON.stringify([S.room, S.pieces.map(p => [p.id, p.w, p.d, p.lock && [p.x, p.y, p.rot]])]);
+function find(asked) {
   if (busy) return; if (!S.pieces.some(p => !p.lock && p.type !== 'block')) return toast('Add a piece that may be moved');
   busy = true; $('go').disabled = true; $('go').textContent = 'Trying layouts…'; $('bar').style.visibility = 'visible';
   urlW = urlW || URL.createObjectURL(new Blob([`const E=(${createSofaEngine})();onmessage=e=>{const{room,pieces,opt}=e.data;postMessage({r:E.solve(room,pieces,{...opt,progress:(p,n)=>postMessage({p,n})})})}`], { type: 'text/javascript' }));
-  const k = clamp((navigator.hardwareConcurrency || 2) - 1, 1, 4), room = JSON.parse(JSON.stringify(S.room)), pcs = S.pieces.map(p => ({ ...p })); let left = k, pool = [], runs = 0;
+  const k = clamp((navigator.hardwareConcurrency || 2) - 1, 1, 4), room = JSON.parse(JSON.stringify(S.room)), pcs = S.pieces.map(p => ({ ...p })); let left = k, pool = [], runs = 0; const was = task();
   const done = () => { busy = false; $('go').disabled = false; $('go').textContent = 'Find other layouts'; $('bar').style.visibility = 'hidden';
-    ideas = E.pick(pool, 6); cur = -1; if (!ideas.length) return cards(); snap(); use(0); toast(ideas[0].fits ? `Tried ${runs} layouts, kept the best ${ideas.length}` : 'Nothing fits perfectly. Try removing a piece.'); };
+    if (task() !== was) return find(asked); // the room or furniture changed meanwhile: search again with the new sizes
+    ideas = E.pick(pool, 6); cur = -1; if (!ideas.length) return cards(); snap(); use(0); if (asked) { const r = $('plan').getBoundingClientRect(); if (r.bottom < 120 || r.top > innerHeight - 120) document.querySelector('.plan').scrollIntoView({ block: 'start', behavior: 'smooth' }); } toast(ideas[0].fits ? `Tried ${runs} layouts, kept the best ${ideas.length}` : 'Nothing fits perfectly. Try removing a piece.'); };
   for (let i = 0; i < k; i++) { const w = new Worker(urlW); w.onmessage = e => { if (e.data.r) { pool.push(...e.data.r.layouts); runs += e.data.r.runs; w.terminate(); if (!--left) done(); } else if (!i) $('bar').firstElementChild.style.width = Math.round(e.data.p * 100) + '%'; }; w.onerror = () => { w.terminate(); if (!--left) done(); }; w.postMessage({ room, pieces: pcs, opt: { ms: 2200, want: 14, seed: Math.random() * 1e9 | 0 } }); }
 }
 function use(i) { cur = i; const by = ideas[i].pieces; S.pieces = S.pieces.map((p, k) => { const q = by.find(z => z.id === p.id) || by[k]; return { ...p, x: q.x, y: q.y, rot: q.rot }; }); all(); cards(); }
@@ -276,7 +281,8 @@ const turn = () => { const c = chosen(); if (!c) return; snap(); c.rot = (c.rot 
 const del = () => { if (!sel) return; snap(); if (sel.kind === 'p') S.pieces = S.pieces.filter(p => p.id !== sel.id); else S.room[sel.kind].splice(sel.i, 1); sel = null; stale(); all(); };
 $('rot').onclick = turn; $('lock').onclick = lock; $('del').onclick = del; $('go').onclick = find;
 $('undo').onclick = () => { const h = hist.pop(); if (h) { S = JSON.parse(h); sel = null; stale(); all(); } $('undo').disabled = !hist.length; };
-$('ideas').onclick = e => { const b = e.target.closest('.idea'); if (b) { snap(); sel = null; use(+b.dataset.i); if (innerWidth < 860) $('plan').scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
+$('ideas').onclick = e => { const b = e.target.closest('.idea'); if (b) { snap(); sel = null; use(+b.dataset.i); if (innerWidth < 860) $('plan').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } };
+$('where').ontoggle = e => { if (e.target.open) e.target.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
 $('print').onclick = () => { $('where').open = true; sel = null; all(); print(); };
 $('share').onclick = async () => { const u = location.href.split('#')[0] + '#r=' + pack(); try { await navigator.clipboard.writeText(u); toast('Link copied. It holds your room, nothing is stored online.'); } catch { location.hash = 'r=' + pack(); toast('The link is in the address bar now'); } };
 $('png').onclick = () => {
